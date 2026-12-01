@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cmhymgp18njoy"]
+
+[ext_resource type="Script" uid="uid://dqnbk0u8hy32y" path="res://scripts/player.gd" id="1_jaeev"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ewcy1"]
+sky_top_color = Color(0.38431373, 0.45490196, 0.9607843, 1)
+sky_horizon_color = Color(0.8075536, 0.90951437, 0.9820634, 1)
+ground_bottom_color = Color(0.5262909, 0.30441594, 3.85046e-07, 1)
+ground_horizon_color = Color(0.8075536, 0.90951437, 0.9820634, 1)
+
+[sub_resource type="Sky" id="Sky_jaeev"]
+sky_material = SubResource("ProceduralSkyMaterial_ewcy1")
+
+[sub_resource type="Environment" id="Environment_u80x2"]
+background_mode = 2
+sky = SubResource("Sky_jaeev")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jaeev"]
+albedo_color = Color(0.15362388, 0.39283964, 9.62615e-08, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slirq"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_slirq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ewcy1"]
+albedo_color = Color(0.105006464, 0.6355129, 5.77569e-06, 1)
+
+[node name="Start" type="Node3D" unique_id=1982920333]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2044292342]
+environment = SubResource("Environment_u80x2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1028380275]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1777008800]
+transform = Transform3D(1.6768502, 0, 0, 0, 1.6768502, 0, 0, 0, 1.6768502, 0, -0.5, 0)
+size = Vector3(10, 1, 10)
+material = SubResource("StandardMaterial3D_jaeev")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D" unique_id=2028558342]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/StaticBody3D" unique_id=2101022312]
+shape = SubResource("BoxShape3D_slirq")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1983313232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5879363, 3.4120035, 12.125514)
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1741611478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3701887, 0)
+script = ExtResource("1_jaeev")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=92285326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_slirq")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CharacterBody3D" unique_id=717222910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material = SubResource("StandardMaterial3D_ewcy1")
