@@ -19,9 +19,6 @@ glow_enabled = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jaeev"]
 albedo_color = Color(0.15362388, 0.39283964, 9.62615e-08, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_slirq"]
-size = Vector3(10, 1, 10)
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_slirq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ewcy1"]
@@ -38,16 +35,9 @@ shadow_enabled = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1777008800]
 transform = Transform3D(1.6768502, 0, 0, 0, 1.6768502, 0, 0, 0, 1.6768502, 0, -0.5, 0)
+use_collision = true
 size = Vector3(10, 1, 10)
 material = SubResource("StandardMaterial3D_jaeev")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D" unique_id=2028558342]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/StaticBody3D" unique_id=2101022312]
-shape = SubResource("BoxShape3D_slirq")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1983313232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5879363, 3.4120035, 12.125514)
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1741611478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3701887, 0)
@@ -60,3 +50,6 @@ shape = SubResource("CapsuleShape3D_slirq")
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="CharacterBody3D" unique_id=717222910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 material = SubResource("StandardMaterial3D_ewcy1")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1983313232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17264354, 1.8419361, 4.6401167)
