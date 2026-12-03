@@ -15,9 +15,7 @@ func _process(delta: float) -> void:
 	# view_up and view_down are the y axis (up = -1, down = +1)
 	# there are ranges in between as well (example: half stick hold would be 0.5)
 	var look_input := Input.get_vector("view_right", "view_left", "view_down", "view_up")
-	print("look_input", look_input)
 	look_input = turn_rate * look_input * delta
-	print("look_input af", look_input)
 	rotation_degrees.x += look_input.y
 	rotation_degrees.y += look_input.x
 	rotation_degrees.x = clampf(rotation_degrees.x, -70, 50)
