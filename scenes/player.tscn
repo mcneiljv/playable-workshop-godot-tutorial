@@ -16,7 +16,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_slirq")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=2061127542]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4330864, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.365, 0)
+top_level = true
 shape = SubResource("SphereShape3D_qhqgy")
 spring_length = 3.5
 script = ExtResource("2_qhqgy")

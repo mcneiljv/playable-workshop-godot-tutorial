@@ -5,6 +5,9 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 
+@onready var camera: Camera3D = $SpringArm3D/Camera3D
+
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -17,7 +20,8 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var direction := (camera.global_transform.basis * Vector3(input_dir.x, 0, input_dir.y))
+	direction = Vector3(direction.x, 0, direction.z).normalized()
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
@@ -26,3 +30,8 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	turn_to(direction)
+
+func turn_to(direction: Vector3) -> void:
+	var yaw := atan2(-direction.x, -direction.z)
+	rotation.y = yaw

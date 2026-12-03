@@ -5,8 +5,10 @@ extends SpringArm3D
 
 # Vector2 is automatically set to zero if you pass in nothing
 var mouse_input: Vector2 = Vector2()
+var spring_arm_height: float = position.y
 
 @onready var camera: Camera3D = $Camera3D
+@onready var player: CharacterBody3D = get_parent()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,6 +31,11 @@ func _process(delta: float) -> void:
 	rotation_degrees.x = clampf(rotation_degrees.x, -70, 50)
 	mouse_input = Vector2()
 	
+	
+func _physics_process(delta: float) -> void:
+	position = player.position + Vector3(0, spring_arm_height, 0)
+	
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		mouse_input = -event.relative * mouse_sensitivity
