@@ -6,6 +6,7 @@ const JUMP_VELOCITY = 4.5
 
 
 @onready var camera: Camera3D = $SpringArm3D/Camera3D
+@onready var animation_player: AnimationPlayer = $Mesh/AnimationPlayer
 
 
 func _physics_process(delta: float) -> void:
@@ -30,6 +31,17 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
+	var curr_speed: float = velocity.length()
+	const RUN_THRESHOLD: float = 3.5
+	const BLEND_TIME: float = 0.2
+	
+	if curr_speed > RUN_THRESHOLD:
+		animation_player.play("freehand_run", BLEND_TIME)
+	elif curr_speed > 0.0:
+		animation_player.play("freehand_walk", BLEND_TIME, lerp(0.5, 1.5, curr_speed / RUN_THRESHOLD))
+	else:
+		animation_player.play("freehand_idle")
+		
 	move_and_slide()
 	turn_to(direction)
 
