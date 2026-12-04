@@ -6,7 +6,11 @@ const JUMP_VELOCITY = 4.5
 
 
 @onready var camera: Camera3D = $SpringArm3D/Camera3D
+@onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_player: AnimationPlayer = $Mesh/AnimationPlayer
+
+
+var last_lean: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -35,12 +39,19 @@ func _physics_process(delta: float) -> void:
 	const RUN_THRESHOLD: float = 3.5
 	const BLEND_TIME: float = 0.2
 	
-	if curr_speed > RUN_THRESHOLD:
-		animation_player.play("freehand_run", BLEND_TIME)
+	if not is_on_floor():
+		animation_tree.set("parameters/movement/transition_request", "fall")
+	elif curr_speed > RUN_THRESHOLD:
+		var lean := direction.dot(global_basis.x)
+		last_lean = lerpf(last_lean, lean, 0.3)
+		animation_tree.set("parameters/movement/transition_request", "run")
+		animation_tree.set("parameters/run_lean/add_amount", last_lean)
 	elif curr_speed > 0.0:
-		animation_player.play("freehand_walk", BLEND_TIME, lerp(0.5, 1.5, curr_speed / RUN_THRESHOLD))
+		var walk_speed := lerpf(0.5, 1.75, curr_speed / RUN_THRESHOLD)
+		animation_tree.set("parameters/movement/transition_request", "walk")
+		animation_tree.set("parameters/walk_speed/scale", walk_speed)
 	else:
-		animation_player.play("freehand_idle")
+		animation_tree.set("parameters/movement/transition_request", "idle")
 		
 	move_and_slide()
 	turn_to(direction)
