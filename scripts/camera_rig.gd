@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 	mouse_input = Vector2()
 	
 	
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	position = player.position + Vector3(0, spring_arm_height, 0)
 	
 
