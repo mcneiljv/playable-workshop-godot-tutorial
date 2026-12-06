@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 buses/default_bus_layout="uid://0i8gmyjx46s3"
 
+[autoload]
+
+PlayerStates="*uid://x40as2vk3au4"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=2
