@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b8lvsadb35j7y"
-path="res://.godot/imported/sand_step_4.wav-dde3fa9a63ee27f9c67a7642fdf81c8e.sample"
+path="res://.godot/imported/sand_step_4.wav-9a35f5880d11a203072220ef02f93bce.sample"
 
 [deps]
 
-source_file="res://audio/footsteps/sand_step_4.wav"
-dest_files=["res://.godot/imported/sand_step_4.wav-dde3fa9a63ee27f9c67a7642fdf81c8e.sample"]
+source_file="res://audio/footsteps/sfx/sand_step_4.wav"
+dest_files=["res://.godot/imported/sand_step_4.wav-9a35f5880d11a203072220ef02f93bce.sample"]
 
 [params]
 

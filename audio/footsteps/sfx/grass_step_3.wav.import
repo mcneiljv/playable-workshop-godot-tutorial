@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bp8ileb1ody7d"
-path="res://.godot/imported/grass_step_3.wav-4298cf1f09898183d41b1393822ebcb5.sample"
+path="res://.godot/imported/grass_step_3.wav-5f999e195f6343f1d78745110253f070.sample"
 
 [deps]
 
-source_file="res://audio/footsteps/grass_step_3.wav"
-dest_files=["res://.godot/imported/grass_step_3.wav-4298cf1f09898183d41b1393822ebcb5.sample"]
+source_file="res://audio/footsteps/sfx/grass_step_3.wav"
+dest_files=["res://.godot/imported/grass_step_3.wav-5f999e195f6343f1d78745110253f070.sample"]
 
 [params]
 

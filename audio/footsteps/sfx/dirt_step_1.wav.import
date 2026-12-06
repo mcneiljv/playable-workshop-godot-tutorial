@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://7ad47kicwnua"
-path="res://.godot/imported/dirt_step_1.wav-db7dd8b95f96ec45b7cfa24060eeec53.sample"
+path="res://.godot/imported/dirt_step_1.wav-1fbcd93574d646a318c733cd0e500738.sample"
 
 [deps]
 
-source_file="res://audio/footsteps/dirt_step_1.wav"
-dest_files=["res://.godot/imported/dirt_step_1.wav-db7dd8b95f96ec45b7cfa24060eeec53.sample"]
+source_file="res://audio/footsteps/sfx/dirt_step_1.wav"
+dest_files=["res://.godot/imported/dirt_step_1.wav-1fbcd93574d646a318c733cd0e500738.sample"]
 
 [params]
 

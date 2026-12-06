@@ -1,9 +1,9 @@
 [gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dyn2qfe4gl78d"]
 
-[ext_resource type="AudioStream" uid="uid://b3gku5sd35ggt" path="res://audio/footsteps/wood_step_1.wav" id="1_cv6p6"]
-[ext_resource type="AudioStream" uid="uid://ys62exmmym0e" path="res://audio/footsteps/wood_step_2.wav" id="2_d0ple"]
-[ext_resource type="AudioStream" uid="uid://2rwx6ydjuu05" path="res://audio/footsteps/wood_step_3.wav" id="3_6lavm"]
-[ext_resource type="AudioStream" uid="uid://c7wj3phd4bgh0" path="res://audio/footsteps/wood_step_4.wav" id="4_gyar8"]
+[ext_resource type="AudioStream" uid="uid://b3gku5sd35ggt" path="res://audio/footsteps/sfx/wood_step_1.wav" id="1_cv6p6"]
+[ext_resource type="AudioStream" uid="uid://ys62exmmym0e" path="res://audio/footsteps/sfx/wood_step_2.wav" id="2_d0ple"]
+[ext_resource type="AudioStream" uid="uid://2rwx6ydjuu05" path="res://audio/footsteps/sfx/wood_step_3.wav" id="3_6lavm"]
+[ext_resource type="AudioStream" uid="uid://c7wj3phd4bgh0" path="res://audio/footsteps/sfx/wood_step_4.wav" id="4_gyar8"]
 
 [resource]
 random_pitch = 1.0717734

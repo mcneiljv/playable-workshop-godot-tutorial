@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://hff6vnpklg3m"
-path="res://.godot/imported/stone_step_2.wav-39746d49356aee488f33fd92d952b3e5.sample"
+path="res://.godot/imported/stone_step_2.wav-2f6d10650bc35c5c92833731d41a765f.sample"
 
 [deps]
 
-source_file="res://audio/footsteps/stone_step_2.wav"
-dest_files=["res://.godot/imported/stone_step_2.wav-39746d49356aee488f33fd92d952b3e5.sample"]
+source_file="res://audio/footsteps/sfx/stone_step_2.wav"
+dest_files=["res://.godot/imported/stone_step_2.wav-2f6d10650bc35c5c92833731d41a765f.sample"]
 
 [params]
 
