@@ -3,6 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://cs05bvej4mstd" path="res://scenes/player.tscn" id="1_u80x2"]
 [ext_resource type="PackedScene" uid="uid://cd5q7k3revsrd" path="res://meshes/test_level.glb" id="2_u80x2"]
 [ext_resource type="AudioStream" uid="uid://dwtwky113ably" path="res://audio/music/temple.mp3" id="3_bodal"]
+[ext_resource type="Script" uid="uid://3vhgn5e74da3" path="res://scripts/world_material.gd" id="3_kdmts"]
+[ext_resource type="AudioStream" uid="uid://bfhkbtoboy11c" path="res://audio/footsteps/stone_step_randomizer.tres" id="4_0auqf"]
+[ext_resource type="AudioStream" uid="uid://dyn2qfe4gl78d" path="res://audio/footsteps/wood_step_randomizer.tres" id="5_tn317"]
+[ext_resource type="AudioStream" uid="uid://b7y3vukdnwywj" path="res://audio/footsteps/snow_step_randomizer.tres" id="6_m8nf6"]
+[ext_resource type="AudioStream" uid="uid://cc7wan5fwg7lm" path="res://audio/footsteps/dirt_step_randomizer.tres" id="7_pgjjs"]
+[ext_resource type="AudioStream" uid="uid://4m4ey5ngtclv" path="res://audio/footsteps/grass_step_randomizer.tres" id="8_1nvso"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ewcy1"]
 sky_top_color = Color(0.38431373, 0.45490196, 0.9607843, 1)
@@ -32,7 +38,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3701887, 0)
 
 [node name="test_level" parent="." unique_id=1906431912 instance=ExtResource("2_u80x2")]
 
+[node name="StaticBody3D" parent="test_level/level" parent_id_path=PackedInt32Array(1906431912, 2005398150) index="0" unique_id=99288448]
+script = ExtResource("3_kdmts")
+footstep_sounds = ExtResource("4_0auqf")
+
+[node name="StaticBody3D" parent="test_level/wood" parent_id_path=PackedInt32Array(1906431912, 1685899589) index="0" unique_id=1363413322]
+script = ExtResource("3_kdmts")
+footstep_sounds = ExtResource("5_tn317")
+
+[node name="StaticBody3D" parent="test_level/snow" parent_id_path=PackedInt32Array(1906431912, 1009621310) index="0" unique_id=832512458]
+script = ExtResource("3_kdmts")
+footstep_sounds = ExtResource("6_m8nf6")
+
+[node name="StaticBody3D" parent="test_level/grass" parent_id_path=PackedInt32Array(1906431912, 998830015) index="0" unique_id=31365272]
+script = ExtResource("3_kdmts")
+footstep_sounds = ExtResource("7_pgjjs")
+
+[node name="StaticBody3D" parent="test_level/dirt" parent_id_path=PackedInt32Array(1906431912, 507754670) index="0" unique_id=1379346383]
+script = ExtResource("3_kdmts")
+footstep_sounds = ExtResource("8_1nvso")
+
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=962633923]
 stream = ExtResource("3_bodal")
 autoplay = true
 bus = &"Music"
+
+[editable path="test_level"]
