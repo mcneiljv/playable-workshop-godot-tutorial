@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cs05bvej4mstd" path="res://scenes/player.tscn" id="1_u80x2"]
 [ext_resource type="PackedScene" uid="uid://cd5q7k3revsrd" path="res://meshes/test_level.glb" id="2_u80x2"]
+[ext_resource type="AudioStream" uid="uid://dwtwky113ably" path="res://audio/music/temple.mp3" id="3_bodal"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ewcy1"]
 sky_top_color = Color(0.38431373, 0.45490196, 0.9607843, 1)
@@ -30,3 +31,8 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3701887, 0)
 
 [node name="test_level" parent="." unique_id=1906431912 instance=ExtResource("2_u80x2")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=962633923]
+stream = ExtResource("3_bodal")
+autoplay = true
+bus = &"Music"

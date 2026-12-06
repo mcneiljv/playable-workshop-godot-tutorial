@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cmoscx7hyd2k3"]
+
+[ext_resource type="PackedScene" uid="uid://cd5q7k3revsrd" path="res://meshes/test_level.glb" id="1_2venv"]
+[ext_resource type="Script" uid="uid://3vhgn5e74da3" path="res://scripts/world_material.gd" id="2_j6w7d"]
+[ext_resource type="AudioStream" uid="uid://bfhkbtoboy11c" path="res://audio/footsteps/stone_step_randomizer.tres" id="3_x4b8f"]
+[ext_resource type="AudioStream" uid="uid://dyn2qfe4gl78d" path="res://audio/footsteps/wood_step_randomizer.tres" id="4_x4b8f"]
+[ext_resource type="AudioStream" uid="uid://b7y3vukdnwywj" path="res://audio/footsteps/snow_step_randomizer.tres" id="5_tmr53"]
+[ext_resource type="AudioStream" uid="uid://4m4ey5ngtclv" path="res://audio/footsteps/grass_step_randomizer.tres" id="6_88ety"]
+[ext_resource type="AudioStream" uid="uid://cc7wan5fwg7lm" path="res://audio/footsteps/dirt_step_randomizer.tres" id="6_qcd3b"]
+
+[node name="test_level" unique_id=1906431912 instance=ExtResource("1_2venv")]
+
+[node name="StaticBody3D" parent="level" parent_id_path=PackedInt32Array(2005398150) index="0" unique_id=99288448]
+script = ExtResource("2_j6w7d")
+footstep_sounds = ExtResource("3_x4b8f")
+
+[node name="StaticBody3D" parent="wood" parent_id_path=PackedInt32Array(1685899589) index="0" unique_id=1363413322]
+script = ExtResource("2_j6w7d")
+footstep_sounds = ExtResource("4_x4b8f")
+
+[node name="StaticBody3D" parent="snow" parent_id_path=PackedInt32Array(1009621310) index="0" unique_id=832512458]
+script = ExtResource("2_j6w7d")
+footstep_sounds = ExtResource("5_tmr53")
+
+[node name="StaticBody3D" parent="grass" parent_id_path=PackedInt32Array(998830015) index="0" unique_id=31365272]
+script = ExtResource("2_j6w7d")
+footstep_sounds = ExtResource("6_qcd3b")
+
+[node name="StaticBody3D" parent="dirt" parent_id_path=PackedInt32Array(507754670) index="0" unique_id=1379346383]
+script = ExtResource("2_j6w7d")
+footstep_sounds = ExtResource("6_88ety")

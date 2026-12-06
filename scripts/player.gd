@@ -37,7 +37,6 @@ func _physics_process(delta: float) -> void:
 
 	var curr_speed: float = velocity.length()
 	const RUN_THRESHOLD: float = 3.5
-	const BLEND_TIME: float = 0.2
 	
 	if not is_on_floor():
 		animation_tree.set("parameters/movement/transition_request", "fall")

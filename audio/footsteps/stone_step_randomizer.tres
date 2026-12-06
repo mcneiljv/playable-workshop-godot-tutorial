@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bfhkbtoboy11c"]
+
+[ext_resource type="AudioStream" uid="uid://bku4chhp8mw6b" path="res://audio/footsteps/stone_step1.wav" id="1_akyh8"]
+[ext_resource type="AudioStream" uid="uid://hff6vnpklg3m" path="res://audio/footsteps/stone_step_2.wav" id="2_c3swq"]
+[ext_resource type="AudioStream" uid="uid://cswruhq64yjuf" path="res://audio/footsteps/stone_step_3.wav" id="3_bq6wr"]
+[ext_resource type="AudioStream" uid="uid://cat8jjcoimkvs" path="res://audio/footsteps/stone_step_4.wav" id="4_65722"]
+
+[resource]
+random_pitch = 1.0717734
+random_volume_offset_db = 0.1
+streams_count = 4
+stream_0/stream = ExtResource("1_akyh8")
+stream_1/stream = ExtResource("2_c3swq")
+stream_2/stream = ExtResource("3_bq6wr")
+stream_3/stream = ExtResource("4_65722")
